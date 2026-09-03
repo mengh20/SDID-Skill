@@ -1,0 +1,35 @@
+{
+  "evaluation_design": {
+    "aa_period": ["2025-01-01", "2025-01-31"],
+    "ab_period": ["2025-02-01", "2025-02-14"]
+  },
+  "metric_info": [
+    {
+      "name": "订单量",
+      "type": "原子指标",
+      "field": "order_count"
+    }
+  ],
+  "column_mapping": {
+    "id_column": "city_id",
+    "treatment_indicator_column": "treatment",
+    "date_column": "date"
+  },
+  "data": "select city_id, `date`, treatment, order_count, revenue, temperature, city_tier from ds_center_dev.sdid_test_data",
+  "covariates": {
+    "numeric": ["temperature"],
+    "categorical": ["city_tier"]
+  },
+  "cov_method": "optimized",
+  "inference": {
+    "method": "placebo",
+    "n_reps": 200
+  },
+  "background": {
+    "treated_unit_info": "city01、city02",
+    "control_units_info": "其余23个城市",
+    "business_background": "评估2025年2月1日上线的城市补贴政策对业务指标的影响",
+    "business_objective": "量化政策干预的因果效应，支持后续运营决策",
+    "policy_change": "2025年2月1日起实施城市补贴政策"
+  }
+}

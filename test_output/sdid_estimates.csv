@@ -1,0 +1,2 @@
+metric,estimator,ATT,std_err,t,p_value,post_treated_mean,post_synth_mean,relative_pct,n_treated,n_control,n_pre_periods,n_post_periods,n_cohorts,inference
+订单量,SDID,12.943226087196015,2.4759776085614895,5.227521461599913,1.7179746203410673e-07,160.70250000000001,129.45063931094163,9.998580274374905,2,23,31,14,1,placebo
